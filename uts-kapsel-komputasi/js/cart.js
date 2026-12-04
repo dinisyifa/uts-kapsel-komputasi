@@ -148,21 +148,32 @@ function renderCart() {
     const catatan = document.getElementById("catatan").value;
     const cart = ambilCart();
 
+    if (cart.length === 0) {
+        alert("Keranjang masih kosong.");
+        return;
+    }
     //Validasi
     if (nama === "" || meja === "" || bayar === "") {
         alert("Nama, nomor meja, dan metode bayar wajib diisi.");
         return;
     }
 
+    const itemsLengkap = cart.map((item) => {
+        const food = foods.find((f) => f.id === item.id);
+        return { id: item.id, qty: item.qty, harga: food.harga};
+    });
+
     //menyusun data pesanan
     const pesanan = {
+         nomor: Date.now(),
+        waktu: new Date().toISOString(),
         nama : nama,
         meja: meja,
         bayar: bayar,
         catatan: catatan,
-        items: cart,
+        items: itemsLengkap,
         total: hitungTotal(cart),
-        waktu: new Date().toLocaleString("id-ID"),
+        sumber: "checkout",
     };
 
     const riwayatTersimpan = localStorage.getItem("spicesip-riwayat");
