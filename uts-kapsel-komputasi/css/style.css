@@ -1221,3 +1221,18 @@ main {
         width: 72px;
     }
 }
+
+/* Navigasi responsif bersama */
+.navbar { position: relative; }
+.nav-toggle { display: none; border: 1px solid var(--garis); background: var(--putih); border-radius: 9px; padding: 9px; cursor: pointer; }
+.nav-toggle span { display: block; width: 22px; height: 2px; margin: 4px 0; background: var(--hijau); transition: .2s; }
+@media (max-width: 700px) {
+  .navbar { min-height: 68px; flex-wrap: wrap; }
+  .nav-toggle { display: block; margin-left: auto; }
+  .navbar .nav-links { display: none; order: 4; flex: 0 0 100%; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 14px; }
+  .navbar .nav-links.is-open { display: flex; }
+  .navbar .nav-links a { display: block; padding: 12px 8px; border-top: 1px solid var(--garis); }
+  .navbar .cart-icon { margin-left: 12px; }
+  .navbar.home-navbar .nav-links { display: none; }
+  .navbar.home-navbar .nav-links.is-open { display: flex; }
+}

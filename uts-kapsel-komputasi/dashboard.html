@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spice &amp; Sip - Dashboard Pemilik</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .dash-chart {
+            position: relative;
+            height: 280px;
+        }
+        .dash-info {
+            margin-bottom: 14px;
+            color: var(--teks-abu);
+        }
+        .dash-info b {
+            color: var(--hijau);
+            font-size: 16px;
+        }
+        .dash-tren-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 8px;
+        }
+        .dash-tren-box h4 {
+            margin-bottom: 4px;
+            color: var(--hijau);
+            font-size: 16px;
+        }
+        .dash-saran {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: var(--hijau-pucat);
+            font-size: 14px;
+        }
+        .baris-checkout td {
+            background: #fcf0dc;
+            font-weight: 600;
+        }
+        .nutri-item small {
+            display: block;
+            margin-top: 2px;
+        }
+        @media (max-width: 900px) {
+            .dash-tren-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+      if (localStorage.getItem("spicesip-owner-login") !== "true") {
+        window.location.replace("login.html?next=dashboard.html");
+      }
+    </script>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Spice <span>&amp; Sip</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">Keranjang</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+        </div>
+
+        <a href="cart.html" class="cart-icon">
+            🛒
+            <span id="cart-count">0</span>
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Judul Halaman -->
+        <section class="menu-header">
+            <p class="eyebrow">KHUSUS PEMILIK</p>
+            <h1>Dashboard Spice &amp; Sip</h1>
+            <button type="button" class="add-button" id="logout-owner" style="margin-top:12px;">Keluar dari akun</button>
+            <p class="menu-subtitle">
+                Pantau penjualan, tren menu kuliner, dan hari libur nasional untuk menyiapkan promo.
+            </p>
+        </section>
+
+
+        <!-- Filter Hari -->
+        <div class="filter-buttons" style="margin-bottom: 20px;">
+            <button class="filter-btn active" data-hari="7">7 hari</button>
+            <button class="filter-btn" data-hari="30">30 hari</button>
+            <button class="filter-btn" data-hari="60">60 hari</button>
+        </div>
+
+
+        <!-- Kartu Angka -->
+        <div class="nutri-grid">
+            <div class="nutri-item">
+                <span id="kartu-omzet">-</span>
+                Omzet
+            </div>
+            <div class="nutri-item">
+                <span id="kartu-jumlah">-</span>
+                Jumlah pesanan
+                <small id="kartu-rata"></small>
+            </div>
+            <div class="nutri-item">
+                <span id="kartu-terlaris">-</span>
+                Menu terlaris
+            </div>
+            <div class="nutri-item">
+                <span id="kartu-libur">...</span>
+                <small id="kartu-libur-ket">Libur nasional berikutnya</small>
+            </div>
+        </div>
+
+
+        <!-- Tren Menu Makanan & Minuman -->
+        <div class="cart-card">
+            <h3>Tren Menu · 30 Hari Terakhir</h3>
+
+            <div class="dash-tren-grid">
+                <div class="dash-tren-box">
+                    <h4>Makanan</h4>
+                    <div id="tren-info-makanan" class="dash-info">Memuat tren makanan...</div>
+                    <div class="dash-chart">
+                        <canvas id="chart-tren-makanan"></canvas>
+                    </div>
+                </div>
+
+                <div class="dash-tren-box">
+                    <h4>Minuman</h4>
+                    <div id="tren-info-minuman" class="dash-info">Memuat tren minuman...</div>
+                    <div class="dash-chart">
+                        <canvas id="chart-tren-minuman"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tren-saran" class="dash-saran"></div>
+        </div>
+
+
+        <!-- Grafik Omzet Harian -->
+        <div class="cart-card">
+            <h3>Omzet Harian</h3>
+            <div class="dash-chart">
+                <canvas id="chart-omzet"></canvas>
+            </div>
+        </div>
+
+
+        <!-- Tabel Pesanan Terbaru -->
+        <div class="cart-card">
+            <h3>Pesanan Terbaru</h3>
+            <p class="dash-info">Baris berwarna = pesanan asli dari checkout.</p>
+            <div class="cart-table-wrap">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Nama</th>
+                            <th>Meja</th>
+                            <th>Item</th>
+                            <th>Total</th>
+                            <th>Bayar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-pesanan"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="logo">
+            Spice <span>&amp; Sip</span>
+        </div>
+        <p>Proyek UAS Kapita Selekta Komputasi &middot; Program Studi Matematika UNPAR</p>
+        <p class="footer-small">Dibuat oleh Ressy, Agatha, Dini, Lulu, dan Astrid &copy; 2026</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script src="data/food.json"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/data-penjualan.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+
+    <script src="js/navigation.js"></script>
+</body>
+</html>
