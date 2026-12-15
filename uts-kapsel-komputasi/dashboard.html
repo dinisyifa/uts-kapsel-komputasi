@@ -187,6 +187,44 @@
             </div>
         </div>
 
+    <!-- Stok Bahan -->
+    <section class="stok-panel" id="stok">
+    <div class="stok-head">
+        <div>
+        <h2>Stok bahan minggu ini</h2>
+        <p class="stok-ket">Restok rutin setiap Senin. Sisa bahan = stok Senin + restok − (porsi terjual sejak Senin × takaran resep). Berkurang otomatis setiap ada checkout.</p>
+        </div>
+        <div class="stok-filter-grup">
+        <button class="stok-filter active" data-kelompok="semua">Semua</button>
+        <button class="stok-filter" data-kelompok="makanan">Bahan makanan</button>
+        <button class="stok-filter" data-kelompok="minuman">Bahan minuman</button>
+        </div>
+    </div>
+
+    <p id="stok-perlu" class="stok-perlu"></p>
+    <p id="stok-menu-terdampak" class="stok-terdampak"></p>
+
+    <div class="stok-grid">
+        <div class="stok-status-box">
+        <canvas id="chart-status-stok"></canvas>
+        </div>
+        <div class="stok-chart-box" id="stok-chart-box">
+        <canvas id="chart-stok-bahan"></canvas>
+        </div>
+    </div>
+    <p class="stok-ket">Batang = sisa bahan dalam persen dari stok Senin. Tanda garis hitam = batas minimum. Arahkan kursor ke batang untuk melihat jumlah aslinya.</p>
+
+    <form id="form-restok" class="form-restok">
+        <label>Bahan
+        <select id="restok-bahan"></select>
+        </label>
+        <label><span>Tambah (<span id="restok-satuan"></span>)</span>
+        <input id="restok-jumlah" type="number" min="1" max="100000" required>
+        </label>
+        <button type="submit" class="btn-restok">Simpan restok</button>
+    </form>
+    </section>
+
     </main>
 
 
@@ -199,13 +237,15 @@
     </footer>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+       <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <script src="data/food.json"></script>
     <script src="js/cart.js"></script>
     <script src="js/data-penjualan.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="data/stok-bahan.json"></script>
+    <script src="js/stok-bahan.js"></script>
 
     <script src="js/navigation.js"></script>
 </body>
