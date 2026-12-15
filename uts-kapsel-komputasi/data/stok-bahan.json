@@ -1,0 +1,45 @@
+
+// ---------- DATA: stok bahan utama (restok rutin setiap Senin) ----------
+const stokBahan = [
+  { nama: "Ayam",         satuan: "g",       stokAwal: 5000,  minimum: 1000, kelompok: "makanan" },
+  { nama: "Telur",        satuan: "butir",   stokAwal: 60,    minimum: 12,   kelompok: "makanan" },
+  { nama: "Santan",       satuan: "ml",      stokAwal: 6000,  minimum: 1200, kelompok: "makanan" },
+  { nama: "Udang",        satuan: "g",       stokAwal: 3000,  minimum: 600,  kelompok: "makanan" },
+  { nama: "Ikan",         satuan: "g",       stokAwal: 4000,  minimum: 800,  kelompok: "makanan" },
+  { nama: "Tunjang",      satuan: "g",       stokAwal: 1800,  minimum: 400,  kelompok: "makanan" },
+  { nama: "Tempe",        satuan: "g",       stokAwal: 2000,  minimum: 400,  kelompok: "makanan" },
+  { nama: "Tahu",         satuan: "g",       stokAwal: 2500,  minimum: 500,  kelompok: "makanan" },
+  { nama: "Kentang",      satuan: "g",       stokAwal: 4000,  minimum: 800,  kelompok: "makanan" },
+  { nama: "Tomat",        satuan: "g",       stokAwal: 3000,  minimum: 600,  kelompok: "makanan" },
+  { nama: "Cabai",        satuan: "g",       stokAwal: 2000,  minimum: 400,  kelompok: "makanan" },
+  { nama: "Biji kopi",    satuan: "g",       stokAwal: 1000,  minimum: 200,  kelompok: "minuman" },
+  { nama: "Susu",         satuan: "ml",      stokAwal: 18000, minimum: 3000, kelompok: "minuman" },
+  { nama: "Saus mocha",   satuan: "ml",      stokAwal: 1000,  minimum: 250,  kelompok: "minuman" },
+  { nama: "Sirup vanila", satuan: "ml",      stokAwal: 1000,  minimum: 200,  kelompok: "minuman" },
+  { nama: "Bubuk matcha", satuan: "g",       stokAwal: 112,   minimum: 30,   kelompok: "minuman" },
+  { nama: "Teh",          satuan: "kantong", stokAwal: 40,    minimum: 8,    kelompok: "minuman" }
+];
+
+// ---------- DATA: resep, bahan yang terpakai untuk 1 porsi menu ----------
+const resep = [
+  { menuId: 1,  pakai: [ { bahan: "Ayam", jumlah: 150 }, { bahan: "Telur", jumlah: 1 }, { bahan: "Santan", jumlah: 100 }, { bahan: "Tomat", jumlah: 50 }, { bahan: "Cabai", jumlah: 15 } ] },
+  { menuId: 2,  pakai: [ { bahan: "Udang", jumlah: 120 }, { bahan: "Kentang", jumlah: 100 }, { bahan: "Tomat", jumlah: 30 }, { bahan: "Cabai", jumlah: 30 } ] },
+  { menuId: 3,  pakai: [ { bahan: "Ayam", jumlah: 150 }, { bahan: "Cabai", jumlah: 30 } ] },
+  { menuId: 4,  pakai: [ { bahan: "Telur", jumlah: 2 }, { bahan: "Santan", jumlah: 150 }, { bahan: "Cabai", jumlah: 10 } ] },
+  { menuId: 5,  pakai: [ { bahan: "Tunjang", jumlah: 150 }, { bahan: "Santan", jumlah: 150 }, { bahan: "Cabai", jumlah: 10 } ] },
+  { menuId: 6,  pakai: [ { bahan: "Ikan", jumlah: 180 }, { bahan: "Tomat", jumlah: 40 }, { bahan: "Cabai", jumlah: 15 } ] },
+  { menuId: 7,  pakai: [ { bahan: "Ayam", jumlah: 150 }, { bahan: "Telur", jumlah: 1 }, { bahan: "Kentang", jumlah: 100 } ] },
+  { menuId: 8,  pakai: [ { bahan: "Tempe", jumlah: 100 }, { bahan: "Telur", jumlah: 1 }, { bahan: "Tomat", jumlah: 80 } ] },
+  { menuId: 9,  pakai: [ { bahan: "Tahu", jumlah: 150 }, { bahan: "Cabai", jumlah: 5 } ] },
+  { menuId: 10, pakai: [ { bahan: "Ikan", jumlah: 180 }, { bahan: "Tomat", jumlah: 40 }, { bahan: "Cabai", jumlah: 15 } ] },
+  { menuId: 11, pakai: [ { bahan: "Biji kopi", jumlah: 18 } ] },
+  { menuId: 12, pakai: [ { bahan: "Biji kopi", jumlah: 18 } ] },
+  { menuId: 13, pakai: [ { bahan: "Biji kopi", jumlah: 18 }, { bahan: "Susu", jumlah: 150 } ] },
+  { menuId: 14, pakai: [ { bahan: "Biji kopi", jumlah: 18 }, { bahan: "Susu", jumlah: 200 }, { bahan: "Sirup vanila", jumlah: 15 } ] },
+  { menuId: 15, pakai: [ { bahan: "Biji kopi", jumlah: 18 }, { bahan: "Susu", jumlah: 200 }, { bahan: "Saus mocha", jumlah: 30 } ] },
+  { menuId: 16, pakai: [ { bahan: "Teh", jumlah: 1 }, { bahan: "Susu", jumlah: 200 }, { bahan: "Sirup vanila", jumlah: 15 } ] },
+  { menuId: 17, pakai: [ { bahan: "Teh", jumlah: 1 }, { bahan: "Susu", jumlah: 200 } ] },
+  { menuId: 18, pakai: [ { bahan: "Bubuk matcha", jumlah: 8 }, { bahan: "Susu", jumlah: 220 } ] },
+  { menuId: 19, pakai: [ { bahan: "Saus mocha", jumlah: 40 }, { bahan: "Susu", jumlah: 220 } ] },
+  { menuId: 20, pakai: [ { bahan: "Saus mocha", jumlah: 40 }, { bahan: "Susu", jumlah: 220 }, { bahan: "Sirup vanila", jumlah: 10 } ] }
+];
