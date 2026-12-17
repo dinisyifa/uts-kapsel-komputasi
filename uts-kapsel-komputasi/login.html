@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Pemilik - Spice &amp; Sip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-wrap{width:min(440px,90%);margin:70px auto;}
+    .login-card{background:var(--putih);border:1px solid var(--garis);border-radius:18px;padding:30px;box-shadow:0 12px 35px rgba(0,0,0,.06)}
+    .login-card h1{font-family:var(--font-judul);color:var(--hijau);margin-bottom:8px}
+    .login-card p{color:var(--teks-abu);margin-bottom:20px}
+    .login-card label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}
+    .login-card input{width:100%;padding:12px;border:1px solid var(--garis);border-radius:9px;background:var(--krem);font:inherit}
+    .login-card button{width:100%;margin-top:20px}
+    #login-error{color:#b0302b;margin-top:12px;font-size:14px}
+    .demo-note{font-size:12px!important;margin-top:18px!important}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Spice <span>&amp; Sip</span></div>
+    <div class="nav-links"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="cart.html">Keranjang</a></div>
+    <a href="cart.html" class="cart-icon">🛒</a>
+  </nav>
+  <main class="login-wrap">
+    <section class="login-card">
+      <p class="eyebrow">AREA KHUSUS PEMILIK</p>
+      <h1>Selamat datang</h1>
+      <p>Masuk untuk melihat dashboard penjualan Spice &amp; Sip.</p>
+      <form id="owner-login-form">
+        <label for="owner-username">Username</label>
+        <input id="owner-username" type="text" autocomplete="username" required placeholder="Masukkan username">
+        <label for="owner-password">Password</label>
+        <input id="owner-password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+        <button type="submit" class="add-button">Login</button>
+        <div id="login-error" role="alert"></div>
+      </form>
+      <p class="demo-note">Akun demo: <b>spice</b> · Password: <b>sip</b></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="logo">Spice <span>&amp; Sip</span></div><p>Proyek Kapita Selekta Komputasi</p></footer>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>

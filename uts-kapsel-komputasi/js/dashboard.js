@@ -48,22 +48,78 @@ function tampilkanRingkasan(pesanan) {
     }
 }
 
-// Grafik omzet harian
-function tampilkanOmzet(pesanan) {
-    const omzetPerTanggal = {};
-    for (let i = hariDipilih - 1; i >= 0; i--) {
+// Kunci tanggal lokal "YYYY-MM-DD" (dipakai untuk mengelompokkan pesanan per hari)
+function kunciTanggal(tanggal) {
+    const bulan = String(tanggal.getMonth() + 1).padStart(2, "0");
+    const hari = String(tanggal.getDate()).padStart(2, "0");
+    return tanggal.getFullYear() + "-" + bulan + "-" + hari;
+}
+
+// Omzet per hari untuk "jumlahHari" terakhir (urut dari yang paling lama)
+function hitungOmzetHarian(jumlahHari) {
+    const daftar = [];
+    for (let i = jumlahHari - 1; i >= 0; i--) {
         const tanggal = new Date();
+        tanggal.setHours(0, 0, 0, 0);
         tanggal.setDate(tanggal.getDate() - i);
-        const label = tanggal.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
-        omzetPerTanggal[label] = 0;
+        daftar.push({ tanggal: tanggal, kunci: kunciTanggal(tanggal), omzet: 0 });
     }
 
-    pesanan.forEach((p) => {
-        const label = new Date(p.waktu).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
-        if (label in omzetPerTanggal) {
-            omzetPerTanggal[label] = omzetPerTanggal[label] + p.total;
+    const posisi = {};
+    daftar.forEach((hari, i) => {
+        posisi[hari.kunci] = i;
+    });
+
+    ambilPesanan(jumlahHari).forEach((p) => {
+        const kunci = kunciTanggal(new Date(p.waktu));
+        if (kunci in posisi) {
+            daftar[posisi[kunci]].omzet = daftar[posisi[kunci]].omzet + p.total;
         }
     });
+    return daftar;
+}
+
+// Grafik omzet harian + rata-rata 7 hari + ringkasan perbandingan
+function tampilkanOmzet() {
+    // Ambil data 2x periode: periode ini + periode sebelumnya (untuk perbandingan),
+    // minimal periode + 6 hari supaya rata-rata 7 hari di awal grafik tetap lengkap
+    const panjang = Math.max(hariDipilih * 2, hariDipilih + 6);
+    const semua = hitungOmzetHarian(panjang);
+    const awal = semua.length - hariDipilih;
+    const periodeIni = semua.slice(awal);
+    const periodeLalu = semua.slice(Math.max(0, awal - hariDipilih), awal);
+
+    // Hari pertama yang punya data (data simulasi hanya 60 hari ke belakang)
+    let hariPertamaAdaData = semua.findIndex((h) => h.omzet > 0);
+    if (hariPertamaAdaData < 0) hariPertamaAdaData = 0;
+
+    // Rata-rata bergerak 7 hari: rata-rata omzet hari itu dan 6 hari sebelumnya
+    const rata7 = periodeIni.map((hari, i) => {
+        const indeks = awal + i;
+        const jendela = semua.slice(Math.max(hariPertamaAdaData, indeks - 6), indeks + 1);
+        const jumlah = jendela.reduce((total, h) => total + h.omzet, 0);
+        return Math.round(jumlah / jendela.length);
+    });
+
+    // Ringkasan: total, perbandingan dengan periode sebelumnya, hari tertinggi
+    const totalIni = periodeIni.reduce((total, h) => total + h.omzet, 0);
+    const totalLalu = periodeLalu.reduce((total, h) => total + h.omzet, 0);
+    const lengkap = periodeLalu.length === hariDipilih && awal - hariDipilih >= hariPertamaAdaData;
+
+    let teksBanding = "data periode sebelumnya belum cukup untuk dibandingkan";
+    if (lengkap && totalLalu > 0) {
+        const persen = Math.round((totalIni - totalLalu) / totalLalu * 100);
+        const arah = persen >= 0 ? "naik" : "turun";
+        teksBanding = "<b>" + arah + " " + Math.abs(persen) + "%</b> dibanding " + hariDipilih +
+            " hari sebelumnya (" + formatRupiah(totalLalu) + ")";
+    }
+
+    const tertinggi = periodeIni.reduce((maks, h) => (h.omzet > maks.omzet ? h : maks), periodeIni[0]);
+    const namaTertinggi = tertinggi.tanggal.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" });
+
+    document.getElementById("omzet-info").innerHTML =
+        "Total " + hariDipilih + " hari: <b>" + formatRupiah(totalIni) + "</b> · " + teksBanding +
+        "<br>Omzet tertinggi: <b>" + namaTertinggi + "</b> (" + formatRupiah(tertinggi.omzet) + ")";
 
     if (chartOmzet) {
         chartOmzet.destroy();
@@ -71,19 +127,39 @@ function tampilkanOmzet(pesanan) {
     chartOmzet = new Chart(document.getElementById("chart-omzet"), {
         type: "line",
         data: {
-            labels: Object.keys(omzetPerTanggal),
-            datasets: [{
-                label: "Omzet (Rp)",
-                data: Object.values(omzetPerTanggal),
-                borderColor: "#3e5a43",
-                backgroundColor: "rgba(145, 168, 143, 0.25)",
-                fill: true,
-                tension: 0.3,
-            }],
+            labels: periodeIni.map((h) => h.tanggal.toLocaleDateString("id-ID", { day: "numeric", month: "short" })),
+            datasets: [
+                {
+                    label: "Omzet harian",
+                    data: periodeIni.map((h) => h.omzet),
+                    borderColor: "#3e5a43",
+                    backgroundColor: "rgba(145, 168, 143, 0.25)",
+                    fill: true,
+                    tension: 0.3,
+                },
+                {
+                    label: "Rata-rata 7 hari",
+                    data: rata7,
+                    borderColor: "#e9a948",
+                    borderDash: [6, 4],
+                    borderWidth: 2.5,
+                    pointRadius: 0,
+                    fill: false,
+                    tension: 0.3,
+                },
+            ],
         },
         options: {
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+                legend: { display: true, position: "bottom" },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => ctx.dataset.label + ": " + formatRupiah(ctx.parsed.y),
+                    },
+                },
+            },
             scales: {
                 y: {
                     beginAtZero: true,
