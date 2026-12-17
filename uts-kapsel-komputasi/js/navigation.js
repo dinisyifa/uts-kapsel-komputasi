@@ -6,18 +6,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const links = navbar.querySelector(".nav-links");
     if (!links) return;
 
-    // Tambahkan tautan dashboard dan login pemilik jika belum tersedia.
+    const sudahLogin = localStorage.getItem("spicesip-owner-login") === "true";
+
+    // Tambahkan tautan dashboard jika belum tersedia.
     if (!links.querySelector('a[href="dashboard.html"]')) {
         const dashboard = document.createElement("a");
         dashboard.href = "dashboard.html";
         dashboard.textContent = "Dashboard";
         links.appendChild(dashboard);
     }
-    if (!links.querySelector('a[href="login.html"]')) {
+
+    // Tampilkan Login hanya saat belum login.
+    const loginLinks = links.querySelectorAll('a[href*="login.html"]');
+    if (sudahLogin) {
+        loginLinks.forEach((link) => link.remove());
+    } else if (loginLinks.length === 0) {
         const login = document.createElement("a");
         login.href = "login.html";
-        login.textContent = "Login Pemilik";
+        login.textContent = "Login";
         links.appendChild(login);
+    } else {
+        loginLinks.forEach((link) => {
+            link.textContent = "Login";
+        });
     }
 
     const current = location.pathname.split("/").pop() || "index.html";
