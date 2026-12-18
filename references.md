@@ -6,26 +6,26 @@ Nilai gizi di Spice & Sip adalah **estimasi untuk keperluan simulasi**, bukan sa
 
 Nilai gizi tiap makanan dihitung dari komposisi bahan penyusunnya per porsi.
 
-https://data.mendeley.com/datasets/8b4ztns76h/2
+- Dataset komposisi bahan makanan (Mendeley Data): https://data.mendeley.com/datasets/8b4ztns76h/2
 
 ## Minuman (menu id 11–20)
 
-Nilai gizi minuman diambil dari data nutrisi minuman Starbucks ukuran **Tall** (kalori, protein, lemak, karbohidrat).
+Nilai gizi minuman diambil dari data nutrisi minuman Starbucks ukuran **Tall** (kalori, protein, lemak, karbohidrat), dataset Kaggle `sbux_nutrition.csv`.
 
-- Dataset Kaggle: Starbucks nutrition (`sbux_nutrition.csv`).
-  <!-- TODO tim: tempel link halaman Kaggle dataset ini -->
+## REST API (dashboard pemilik)
 
-## Dataset lain yang dikumpulkan tim
+- Wikimedia Pageviews API, jumlah kunjungan artikel Wikipedia bahasa Indonesia per hari untuk tren menu: https://wikimedia.org/api/rest_v1/
+- Nager.Date API, hari libur nasional Indonesia: https://date.nager.at/
+- Penjelasan endpoint, parameter, dan contoh respons ada di bagian **Dokumentasi API** pada README.
 
-<!-- TODO tim: hapus bagian ini kalau dataset di bawah tidak dipakai sama sekali -->
-- `starbucks-menu-nutrition-drinks.csv` (Kaggle)
-- `fastfood.csv` (Kaggle)
+## Library
 
-## Gambar
+- Chart.js 4.4.1 (CDN jsDelivr) untuk seluruh grafik dashboard: https://www.chartjs.org/
 
-- Foto makanan `assets/images/hero.jpg`: <!-- TODO: tempel link halaman foto di Unsplash/Pexels --> (lisensi gratis Unsplash/Pexels)
-- Foto kopi `assets/images/coffee.jpg`: <!-- TODO: tempel link halaman foto di Unsplash/Pexels --> (lisensi gratis Unsplash/Pexels)
-- Ilustrasi `assets/images/hero-bowl.svg` dan `assets/images/coffee.svg`: dibuat sendiri, dipakai sebagai cadangan kalau foto gagal dimuat.
+## Data simulasi (bukan data asli)
+
+- Data penjualan 60 hari terakhir di `js/data-penjualan.js` dibuat dengan pengacak ber-seed, hanya untuk keperluan demo.
+- Stok awal bahan, batas minimum, dan takaran resep per porsi di `data/stok-bahan.json` adalah estimasi tim, bukan data dapur sungguhan.
 
 ## Font
 
@@ -35,3 +35,4 @@ Nilai gizi minuman diambil dari data nutrisi minuman Starbucks ukuran **Tall** (
 
 - Owen, G. (2022). *Learn to Code: Learn HTML, CSS & JavaScript & build a website, app and game.*
 - Slide dan contoh kode Kapita Selekta Komputasi minggu 1–4 (aplikasi kuis *Question Time*).
+- Materi UAS Kapita Selekta Komputasi: mengambil data dari REST API dengan `fetch` (method GET) dan visualisasi dengan Chart.js.

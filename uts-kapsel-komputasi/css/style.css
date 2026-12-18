@@ -1372,3 +1372,128 @@ main {
 
 .stok-terdampak { margin: -8px 0 16px; font-size: 14px; color: #c0392b; }
 .stok-terdampak:empty { display: none; }
+
+/* Catatan & kontrol kuantitas per menu */
+.menu-note-input {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 10px 0;
+    border: 1px solid #d4dcd3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px;
+    border: 1px solid var(--hijau);
+    border-radius: 10px;
+    background: var(--hijau-pucat);
+}
+
+.qty-step {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: var(--hijau);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qty-angka {
+    font-size: 14px;
+    color: var(--hijau);
+}
+
+.cart-note {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--teks-abu);
+    font-style: italic;
+}
+
+/* Info stok di kartu menu & keranjang */
+.menu-stok {
+    margin: 8px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hijau);
+}
+
+.menu-stok.menipis {
+    color: #b45309;
+}
+
+.menu-stok.habis {
+    color: #c0392b;
+}
+
+.cart-stok-warning {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c0392b;
+}
+
+.cart-stok-batas {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #b45309;
+}
+
+/* Status tombol nonaktif saat stok habis / batas tercapai */
+.add-button:disabled,
+.qty-step:disabled,
+.qty-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Bar melayang langsung ke keranjang di halaman Menu */
+.floating-cart-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: min(92%, 520px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--hijau);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.floating-cart-info {
+    font-size: 14px;
+}
+
+.floating-cart-btn {
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--hijau);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.floating-cart-btn:hover {
+    background: var(--hijau-pucat);
+}

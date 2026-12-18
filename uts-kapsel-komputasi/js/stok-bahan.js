@@ -1,11 +1,3 @@
-// ===================================================
-// stok-bahan.js — Stok BAHAN minggu ini (Dashboard Pemilik)
-// sisa bahan = stok Senin + restok sejak Senin − (porsi terjual sejak Senin × takaran resep)
-// Porsi terjual diambil dari ambilPesanan() di data-penjualan.js
-// (data simulasi Senin s/d kemarin + checkout asli), jadi stok langsung beragam.
-// Butuh: Chart.js, foods (food.json), data-penjualan.js, stokBahan & resep (stok-bahan.json)
-// ===================================================
-
 const KEY_RIWAYAT = "spicesip-riwayat";
 const KEY_RESTOK_BAHAN = "spicesip-restok-bahan";
 const WARNA_STOK = { aman: "#3e5a43", menipis: "#e8a33d", habis: "#c0392b" };
@@ -14,20 +6,17 @@ let chartStokBahan = null;
 let chartStatusStok = null;
 let filterStok = "semua";
 
-// ---------- TANGGAL ----------
 function hariIniStok() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 
-// tanggal Senin minggu ini, "YYYY-MM-DD"
 function seninIniStok() {
   const d = new Date();
-  d.setDate(d.getDate() - (d.getDay() + 6) % 7);    // Minggu mundur 6 hari, Senin 0 hari
+  d.setDate(d.getDate() - (d.getDay() + 6) % 7);
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 
-// jumlah hari dari Senin sampai hari ini (Senin = 1, Sabtu = 6, Minggu = 7)
 function hariSejakSenin() {
   return (new Date().getDay() + 6) % 7 + 1;
 }
@@ -41,14 +30,11 @@ function bacaArray(kunci) {
   }
 }
 
-// format angka + satuan, contoh "2.350 g"
 function formatJumlah(angka, satuan) {
   return Math.round(angka).toLocaleString("id-ID") + " " + satuan;
 }
 
-// ---------- HITUNG STOK BAHAN ----------
 function hitungStokBahan() {
-  // 1. porsi terjual sejak Senin per menu (simulasi + checkout asli, dari data-penjualan.js)
   const porsi = {};
   ambilPesanan(hariSejakSenin())
     .forEach(p => p.items.forEach(item => {
@@ -56,7 +42,6 @@ function hitungStokBahan() {
       porsi[id] = (porsi[id] || 0) + item.qty;
     }));
 
-  // 2. bahan terpakai = porsi × takaran resep
   const terpakai = {};
   resep.forEach(r => {
     const jumlahPorsi = porsi[r.menuId] || 0;
@@ -65,14 +50,12 @@ function hitungStokBahan() {
     });
   });
 
-  // 3. restok bahan sejak Senin
   const senin = seninIniStok();
   const restok = {};
   bacaArray(KEY_RESTOK_BAHAN)
     .filter(r => r.tanggal >= senin)
     .forEach(r => { restok[r.nama] = (restok[r.nama] || 0) + r.jumlah; });
 
-  // 4. sisa + status
   return stokBahan.map(b => {
     const sisa = Math.max(0, b.stokAwal + (restok[b.nama] || 0) - (terpakai[b.nama] || 0));
     let status = "aman";
@@ -87,14 +70,13 @@ function hitungStokBahan() {
       minimum: b.minimum,
       terpakai: terpakai[b.nama] || 0,
       restok: restok[b.nama] || 0,
-      persen: Math.round(sisa / b.stokAwal * 100),          // dipakai di chart
+      persen: Math.round(sisa / b.stokAwal * 100),          
       persenMin: Math.round(b.minimum / b.stokAwal * 100),
       status: status
     };
   });
 }
 
-// berapa porsi tiap menu yang masih bisa dibuat dengan sisa bahan
 function porsiBisaDibuat(bahan) {
   return resep.map(r => {
     const bisa = Math.min(...r.pakai.map(p => {
@@ -106,7 +88,6 @@ function porsiBisaDibuat(bahan) {
   });
 }
 
-// ---------- CHART 1: DOUGHNUT STATUS + TEKS PERLU RESTOK ----------
 function gambarStatusStok(semua) {
   const jumlah = {
     aman: semua.filter(d => d.status === "aman").length,
@@ -136,7 +117,6 @@ function gambarStatusStok(semua) {
     }
   });
 
-  // teks bahan yang perlu restok
   const perlu = semua.filter(d => d.status === "habis")
     .concat(semua.filter(d => d.status === "menipis").sort((a, b) => a.persen - b.persen));
   const el = document.getElementById("stok-perlu");
@@ -145,15 +125,13 @@ function gambarStatusStok(semua) {
     : "Semua bahan aman sampai restok Senin.";
   el.classList.toggle("stok-aman", perlu.length === 0);
 
-  // teks menu yang hampir tidak bisa dibuat (<= 5 porsi)
   const terdampak = porsiBisaDibuat(semua).filter(m => m.bisa <= 5).sort((a, b) => a.bisa - b.bisa);
   document.getElementById("stok-menu-terdampak").textContent = terdampak.length
     ? "Menu terdampak: " + terdampak.map(m => m.nama + " (" + (m.bisa === 0 ? "tidak bisa dibuat" : "sisa " + m.bisa + " porsi") + ")").join(", ")
     : "";
 }
 
-// ---------- CHART 2: BAR % SISA BAHAN + TANDA BATAS MINIMUM ----------
-// Satuan bahan berbeda-beda (g, ml, butir), jadi chart memakai persen dari stok Senin.
+
 function gambarStokBahan(data) {
   document.getElementById("stok-chart-box").style.height = (data.length * 30 + 70) + "px";
 
@@ -214,7 +192,6 @@ function gambarStokBahan(data) {
   });
 }
 
-// ---------- FORM RESTOK BAHAN ----------
 function isiPilihanRestok() {
   document.getElementById("restok-bahan").innerHTML = stokBahan
     .map(b => `<option value="${b.nama}">${b.nama} (${b.satuan})</option>`)
@@ -241,9 +218,7 @@ function simpanRestok(event) {
   renderStokBahan();
 }
 
-// ---------- RENDER ----------
 function renderStokBahan() {
-  // isi ulang dropdown kalau kosong (misalnya terhapus script lain)
   const pilihan = document.getElementById("restok-bahan");
   if (pilihan && pilihan.options.length === 0) isiPilihanRestok();
 
@@ -264,14 +239,12 @@ document.querySelectorAll(".stok-filter").forEach(btn => {
 
 isiPilihanRestok();
 window.addEventListener("load", () => {
-  // jalankan lagi setelah semua script selesai dimuat
   if (document.getElementById("restok-bahan").options.length === 0) isiPilihanRestok();
 });
 
 document.getElementById("restok-bahan").addEventListener("change", gantiSatuanRestok);
 document.getElementById("form-restok").addEventListener("submit", simpanRestok);
 
-// checkout di tab lain -> stok bahan di dashboard langsung berubah
 window.addEventListener("storage", e => {
   if (e.key === KEY_RIWAYAT || e.key === KEY_RESTOK_BAHAN) renderStokBahan();
 });
