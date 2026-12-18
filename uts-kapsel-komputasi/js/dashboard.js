@@ -4,9 +4,6 @@ let chartTrenMakanan = null;
 let chartTrenMinuman = null;
 
 
-// 1. Data Penjualan
-
-// Ringkasan kartu angka
 function tampilkanRingkasan(pesanan) {
     let omzet = 0;
     pesanan.forEach((p) => {
@@ -48,14 +45,12 @@ function tampilkanRingkasan(pesanan) {
     }
 }
 
-// Kunci tanggal lokal "YYYY-MM-DD" (dipakai untuk mengelompokkan pesanan per hari)
 function kunciTanggal(tanggal) {
     const bulan = String(tanggal.getMonth() + 1).padStart(2, "0");
     const hari = String(tanggal.getDate()).padStart(2, "0");
     return tanggal.getFullYear() + "-" + bulan + "-" + hari;
 }
 
-// Omzet per hari untuk "jumlahHari" terakhir (urut dari yang paling lama)
 function hitungOmzetHarian(jumlahHari) {
     const daftar = [];
     for (let i = jumlahHari - 1; i >= 0; i--) {
@@ -79,21 +74,16 @@ function hitungOmzetHarian(jumlahHari) {
     return daftar;
 }
 
-// Grafik omzet harian + rata-rata 7 hari + ringkasan perbandingan
 function tampilkanOmzet() {
-    // Ambil data 2x periode: periode ini + periode sebelumnya (untuk perbandingan),
-    // minimal periode + 6 hari supaya rata-rata 7 hari di awal grafik tetap lengkap
     const panjang = Math.max(hariDipilih * 2, hariDipilih + 6);
     const semua = hitungOmzetHarian(panjang);
     const awal = semua.length - hariDipilih;
     const periodeIni = semua.slice(awal);
     const periodeLalu = semua.slice(Math.max(0, awal - hariDipilih), awal);
 
-    // Hari pertama yang punya data (data simulasi hanya 60 hari ke belakang)
     let hariPertamaAdaData = semua.findIndex((h) => h.omzet > 0);
     if (hariPertamaAdaData < 0) hariPertamaAdaData = 0;
 
-    // Rata-rata bergerak 7 hari: rata-rata omzet hari itu dan 6 hari sebelumnya
     const rata7 = periodeIni.map((hari, i) => {
         const indeks = awal + i;
         const jendela = semua.slice(Math.max(hariPertamaAdaData, indeks - 6), indeks + 1);
@@ -101,7 +91,6 @@ function tampilkanOmzet() {
         return Math.round(jumlah / jendela.length);
     });
 
-    // Ringkasan: total, perbandingan dengan periode sebelumnya, hari tertinggi
     const totalIni = periodeIni.reduce((total, h) => total + h.omzet, 0);
     const totalLalu = periodeLalu.reduce((total, h) => total + h.omzet, 0);
     const lengkap = periodeLalu.length === hariDipilih && awal - hariDipilih >= hariPertamaAdaData;
@@ -170,7 +159,6 @@ function tampilkanOmzet() {
     });
 }
 
-// Tabel pesanan terbaru
 function tampilkanTabel(pesanan) {
     const terbaru = pesanan.slice(-10).reverse();
 
@@ -203,7 +191,6 @@ function tampilkanTabel(pesanan) {
     document.getElementById("tabel-pesanan").innerHTML = baris.join("");
 }
 
-// Render penjualan
 function tampilkanPenjualan() {
     const pesanan = ambilPesanan(hariDipilih);
     tampilkanRingkasan(pesanan);
@@ -211,7 +198,6 @@ function tampilkanPenjualan() {
     tampilkanTabel(pesanan);
 }
 
-// Filter hari
 const tombolFilter = document.querySelectorAll(".filter-btn");
 tombolFilter.forEach((tombol) => {
     tombol.addEventListener("click", () => {
@@ -225,9 +211,7 @@ tombolFilter.forEach((tombol) => {
 });
 
 
-// 2. Tren Menu Makanan & Minuman (Wikimedia Pageviews API)
 
-// Pemetaan menu ke Wikipedia
 const PETA_WIKI = {
     1:  { label: "Garang Asem",   artikel: "Garang_asem",   warna: "#3e5a43" },
     3:  { label: "Sambal Balado", artikel: "Balado",        warna: "#c85a32" },
@@ -310,7 +294,6 @@ async function ambilTrenMenu(infoLibur) {
     }
 }
 
-// Render chart kategori & analisis 7 hari terakhir
 function renderChartTren(hasilKategori, daftarTanggal, idInfo, idCanvas, jenis) {
     if (hasilKategori.length === 0) {
         document.getElementById(idInfo).innerHTML = "Data tidak tersedia.";
@@ -387,7 +370,6 @@ function renderChartTren(hasilKategori, daftarTanggal, idInfo, idCanvas, jenis) 
     return { ...menuTertinggi, views7Hari: views7HariTertinggi, perubahan: perubahanTertinggi };
 }
 
-// Saran paket promo 7 hari terakhir
 function tampilkanSaranPromo(topMakanan, topMinuman, infoLibur) {
     if (!topMakanan || !topMinuman) return;
 
@@ -406,7 +388,6 @@ function tampilkanSaranPromo(topMakanan, topMinuman, infoLibur) {
 }
 
 
-// 3. Hari Libur Nasional (Nager.Date API)
 
 const URL_LIBUR = "https://date.nager.at/api/v3/NextPublicHolidays/ID";
 
@@ -438,7 +419,6 @@ async function ambilLibur() {
 }
 
 
-// 4. Inisialisasi Dashboard
 
 async function muatDashboard() {
     tampilkanPenjualan();

@@ -66,7 +66,7 @@ function hitungNutrisiCart(cart) {
   });
 
   for (let zat in total) {
-    total[zat] = Math.round(total[zat] * 10) / 10; // 1 angka di belakang koma
+    total[zat] = Math.round(total[zat] * 10) / 10; 
   }
   return total;
 }
@@ -79,14 +79,12 @@ function persenHarian(total) {
   return persen;
 }
 
-// > 100% = tinggi, 50–100% = sedang, < 50% = rendah
 function kelasPersen(p) {
   if (p > 100) return "nutri-tinggi";
   if (p >= 50) return "nutri-sedang";
   return "nutri-rendah";
 }
 
-// warna sama dengan CSS .nutri-bar-isi
 const WARNA_KELAS = {
   "nutri-rendah": "#6aa84f",
   "nutri-sedang": "#e9a948",
@@ -117,7 +115,6 @@ function renderNutrisiCart(cart) {
       </div>`);
   });
 
-  // Bar progres HTML hanya dipakai sebagai cadangan jika Chart.js gagal dimuat (offline)
   const pakaiChart = typeof Chart !== "undefined";
 
   box.innerHTML = `
@@ -163,7 +160,6 @@ function renderChart(persen) {
           suggestedMax: 100,
           title: { display: true, text: "% kebutuhan harian (garis merah = 100%)" },
           grid: {
-            // garis batas 100% dibuat merah & tebal
             color: (ctx) => (ctx.tick && ctx.tick.value === 100 ? "#d9534f" : "#e5e5e5"),
             lineWidth: (ctx) => (ctx.tick && ctx.tick.value === 100 ? 2 : 1)
           }

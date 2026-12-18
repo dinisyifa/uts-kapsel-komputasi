@@ -6,8 +6,8 @@ Proyek UTS dan UAS mata kuliah Kapita Selekta Komputasi, Program Studi Matematik
 ## Fitur
 
 - **Home**: pengenalan Spice & Sip, promo dengan countdown, keunggulan, dan cara pesan.
-- **Menu**: daftar makanan dan minuman lengkap dengan kalori, protein, lemak, karbohidrat, dan bahan; filter kategori dan pencarian.
-- **Keranjang**: tambah/kurangi/hapus item, total harga, ringkasan gizi pesanan, dan form pemesanan.
+- **Menu**: daftar makanan dan minuman lengkap dengan kalori, protein, lemak, karbohidrat, dan bahan; filter kategori dan pencarian. Setiap menu menampilkan status persediaan (tersedia, terbatas, habis) berdasarkan stok bahan.
+- **Keranjang**: tambah/kurangi/hapus item, total harga, ringkasan gizi pesanan, dan form pemesanan. Jumlah pesanan dibatasi sisa stok bahan dan dicek ulang saat checkout.
 - **Dashboard pemilik** (perlu login): ringkasan penjualan, grafik omzet harian + rata-rata 7 hari, tren menu dari Wikipedia, hari libur nasional, stok bahan + restok, dan tabel pesanan terbaru.
 - Isi keranjang, riwayat pesanan, dan restok tersimpan di `localStorage`.
 
@@ -51,6 +51,8 @@ uts-kapsel-komputasi/
 
 ## Anggota dan pembagian tugas
 
+### UTS — website pelanggan
+
 | Nama | Bagian |
 |---|---|
 | Ressy | `js/menu.js`, CSS menu |
@@ -60,6 +62,16 @@ uts-kapsel-komputasi/
 | Astrid | `index.html`, CSS global dan responsif, README, references |
 
 Semua anggota ikut mengisi dan mengecek data menu.
+
+### UAS — area pemilik (dashboard, REST API, Chart.js)
+
+| Nama | Bagian |
+|---|---|
+| Agatha | Format pesanan saat checkout, data simulasi penjualan dan `ambilPesanan()` (`js/data-penjualan.js`), grafik omzet (rata-rata 7 hari, perbandingan periode, hari tertinggi), penggabungan branch ke `main`, dokumentasi API di README |
+| Ressy | Versi awal dashboard, manajemen stok bahan (`js/stok-bahan.js`, `data/stok-bahan.json`, CSS stok) |
+| Dini | Navbar bersama dan menu hamburger (`js/navigation.js`), login pemilik dan pembatasan akses (`login.html`, `js/auth.js`) |
+| Lulu | Tren menu dari Wikimedia Pageviews API dan hari libur dari Nager.Date API, status persediaan di halaman menu dan batas stok di keranjang, navbar sesuai status login, penataan ulang dashboard |
+| Astrid | … |
 
 Sumber data gizi: lihat [references.md](references.md).
 
