@@ -180,7 +180,7 @@ function tampilkanTabel(pesanan) {
         baris.push(
             `<tr class="${kelas}">
                 <td>${waktu}</td>
-                <td>${p.nama}</td>
+                <td>${escapeHtml(p.nama)}</td>
                 <td>${p.meja}</td>
                 <td>${namaItem.join(", ")}</td>
                 <td>${formatRupiah(p.total)}</td>
