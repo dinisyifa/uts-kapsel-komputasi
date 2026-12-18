@@ -355,7 +355,7 @@ function renderChartTren(hasilKategori, daftarTanggal, idInfo, idCanvas, jenis) 
                 x: { ticks: { maxTicksLimit: 10 } },
                 y: {
                     beginAtZero: true,
-                    title: { display: true, text: "Pencarian / Hari" },
+                    title: { display: true, text: "Views / Hari" },
                 },
             },
         },

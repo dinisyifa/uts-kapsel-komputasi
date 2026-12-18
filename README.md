@@ -19,6 +19,8 @@ Batasan: website ini simulasi front-end. Login hanya simulasi di browser (userna
 - CSS untuk tampilan (satu file `css/style.css`)
 - JavaScript untuk interaksi dan perhitungan
 - Data menu dan bahan disimpan sebagai variabel JavaScript di folder `data/` (pola `questions.json` dari materi kuliah)
+- Chart.js (CDN jsDelivr) untuk semua grafik
+- REST API publik (Wikimedia Pageviews dan Nager.Date) yang diambil dengan `fetch()`
 
 ## Struktur folder
 
@@ -71,7 +73,7 @@ Semua anggota ikut mengisi dan mengecek data menu.
 | Ressy | Versi awal dashboard, manajemen stok bahan (`js/stok-bahan.js`, `data/stok-bahan.json`, CSS stok) |
 | Dini | Navbar bersama dan menu hamburger (`js/navigation.js`), login pemilik dan pembatasan akses (`login.html`, `js/auth.js`) |
 | Lulu | Tren menu dari Wikimedia Pageviews API dan hari libur dari Nager.Date API, status persediaan di halaman menu dan batas stok di keranjang, navbar sesuai status login, penataan ulang dashboard |
-| Astrid | … |
+| Astrid | Pengujian fitur secara keseluruhan |
 
 Sumber data gizi: lihat [references.md](references.md).
 
