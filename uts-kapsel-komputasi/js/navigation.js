@@ -1,4 +1,3 @@
-// Navigasi bersama untuk seluruh halaman Spice & Sip.
 document.addEventListener("DOMContentLoaded", () => {
     const navbar = document.querySelector(".navbar");
     if (!navbar) return;
@@ -8,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sudahLogin = localStorage.getItem("spicesip-owner-login") === "true";
 
-    // Tambahkan tautan dashboard jika belum tersedia.
     if (!links.querySelector('a[href="dashboard.html"]')) {
         const dashboard = document.createElement("a");
         dashboard.href = "dashboard.html";
@@ -16,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
         links.appendChild(dashboard);
     }
 
-    // Tampilkan Login hanya saat belum login.
     const loginLinks = links.querySelectorAll('a[href*="login.html"]');
     if (sudahLogin) {
         loginLinks.forEach((link) => link.remove());
