@@ -51,6 +51,26 @@
             display: block;
             margin-top: 2px;
         }
+        .logout-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0 12px;
+        }
+        .btn-logout {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-logout:hover {
+            background: #b91c1c;
+        }
         @media (max-width: 900px) {
             .dash-tren-grid {
                 grid-template-columns: 1fr;
@@ -94,7 +114,6 @@
         <section class="menu-header">
             <p class="eyebrow">KHUSUS PEMILIK</p>
             <h1>Dashboard Spice &amp; Sip</h1>
-            <button type="button" class="add-button" id="logout-owner" style="margin-top:12px;">Keluar dari akun</button>
             <p class="menu-subtitle">
                 Pantau penjualan, tren menu kuliner, dan hari libur nasional untuk menyiapkan promo.
             </p>
@@ -131,6 +150,16 @@
         </div>
 
 
+        <!-- Grafik Omzet Harian -->
+        <div class="cart-card">
+            <h3>Omzet Harian</h3>
+            <div id="omzet-info" class="dash-info"></div>
+            <div class="dash-chart">
+                <canvas id="chart-omzet"></canvas>
+            </div>
+        </div>
+
+
         <!-- Tren Menu Makanan & Minuman -->
         <div class="cart-card">
             <h3>Tren Menu · 30 Hari Terakhir</h3>
@@ -157,16 +186,6 @@
         </div>
 
 
-        <!-- Grafik Omzet Harian -->
-        <div class="cart-card">
-            <h3>Omzet Harian</h3>
-            <div id="omzet-info" class="dash-info"></div>
-            <div class="dash-chart">
-                <canvas id="chart-omzet"></canvas>
-            </div>
-        </div>
-
-
         <!-- Tabel Pesanan Terbaru -->
         <div class="cart-card">
             <h3>Pesanan Terbaru</h3>
@@ -188,43 +207,50 @@
             </div>
         </div>
 
-    <!-- Stok Bahan -->
-    <section class="stok-panel" id="stok">
-    <div class="stok-head">
-        <div>
-        <h2>Stok bahan minggu ini</h2>
-        <p class="stok-ket">Restok rutin setiap Senin. Sisa bahan = stok Senin + restok − (porsi terjual sejak Senin × takaran resep). Berkurang otomatis setiap ada checkout.</p>
-        </div>
-        <div class="stok-filter-grup">
-        <button class="stok-filter active" data-kelompok="semua">Semua</button>
-        <button class="stok-filter" data-kelompok="makanan">Bahan makanan</button>
-        <button class="stok-filter" data-kelompok="minuman">Bahan minuman</button>
-        </div>
-    </div>
 
-    <p id="stok-perlu" class="stok-perlu"></p>
-    <p id="stok-menu-terdampak" class="stok-terdampak"></p>
+        <!-- Stok Bahan -->
+        <section class="stok-panel" id="stok">
+            <div class="stok-head">
+                <div>
+                    <h2>Stok bahan minggu ini</h2>
+                    <p class="stok-ket">Restok rutin setiap Senin. Sisa bahan = stok Senin + restok − (porsi terjual sejak Senin × takaran resep). Berkurang otomatis setiap ada checkout.</p>
+                </div>
+                <div class="stok-filter-grup">
+                    <button class="stok-filter active" data-kelompok="semua">Semua</button>
+                    <button class="stok-filter" data-kelompok="makanan">Bahan makanan</button>
+                    <button class="stok-filter" data-kelompok="minuman">Bahan minuman</button>
+                </div>
+            </div>
 
-    <div class="stok-grid">
-        <div class="stok-status-box">
-        <canvas id="chart-status-stok"></canvas>
-        </div>
-        <div class="stok-chart-box" id="stok-chart-box">
-        <canvas id="chart-stok-bahan"></canvas>
-        </div>
-    </div>
-    <p class="stok-ket">Batang = sisa bahan dalam persen dari stok Senin. Tanda garis hitam = batas minimum. Arahkan kursor ke batang untuk melihat jumlah aslinya.</p>
+            <p id="stok-perlu" class="stok-perlu"></p>
+            <p id="stok-menu-terdampak" class="stok-terdampak"></p>
 
-    <form id="form-restok" class="form-restok">
-        <label>Bahan
-        <select id="restok-bahan"></select>
-        </label>
-        <label><span>Tambah (<span id="restok-satuan"></span>)</span>
-        <input id="restok-jumlah" type="number" min="1" max="100000" required>
-        </label>
-        <button type="submit" class="btn-restok">Simpan restok</button>
-    </form>
-    </section>
+            <div class="stok-grid">
+                <div class="stok-status-box">
+                    <canvas id="chart-status-stok"></canvas>
+                </div>
+                <div class="stok-chart-box" id="stok-chart-box">
+                    <canvas id="chart-stok-bahan"></canvas>
+                </div>
+            </div>
+            <p class="stok-ket">Batang = sisa bahan dalam persen dari stok Senin. Tanda garis hitam = batas minimum. Arahkan kursor ke batang untuk melihat jumlah aslinya.</p>
+
+            <form id="form-restok" class="form-restok">
+                <label>Bahan
+                    <select id="restok-bahan"></select>
+                </label>
+                <label><span>Tambah (<span id="restok-satuan"></span>)</span>
+                    <input id="restok-jumlah" type="number" min="1" max="100000" required>
+                </label>
+                <button type="submit" class="btn-restok">Simpan restok</button>
+            </form>
+        </section>
+
+
+        <!-- Tombol Logout -->
+         <div class="logout-wrap">
+            <button type="button" class="btn-logout" id="logout-owner">Logout</button>
+        </div>
 
     </main>
 
@@ -238,7 +264,7 @@
     </footer>
 
 
-       <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <script src="data/food.json"></script>
     <script src="js/cart.js"></script>
