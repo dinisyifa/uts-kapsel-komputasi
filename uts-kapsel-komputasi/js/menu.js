@@ -5,7 +5,6 @@ const menuEmpty = document.getElementById("menu-empty");
 const searchInput = document.getElementById("search");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-// Format keterangan porsi agar jelas konteksnya
 function formatPorsi(food) {
     if (food.kategori === "Minuman") {
         return `${food.porsi} gelas (ukuran Tall)`;
@@ -13,7 +12,6 @@ function formatPorsi(food) {
     return `${food.porsi} pax (untuk ${food.porsi} orang)`;
 }
 
-// Label status ketersediaan di kartu menu (tanpa menampilkan angka sisa stok)
 function buatInfoStok(id, qty, cart) {
     const tambahan = sisaTambahanMenu(id, cart);
     const maks = maksPorsiMenu(id, cart);
@@ -32,7 +30,6 @@ function buatInfoStok(id, qty, cart) {
     return "";
 }
 
-// Tombol tambah atau kontrol kuantitas
 function buatKontrolQty(id, qty, cart) {
     const tambahan = sisaTambahanMenu(id, cart);
 
@@ -61,7 +58,6 @@ function buatKontrolQty(id, qty, cart) {
     `;
 }
 
-// Bar melayang langsung menuju keranjang
 function updateBarKeranjang(cart) {
     let bar = document.getElementById("floating-cart-bar");
     if (!bar) {
@@ -86,7 +82,6 @@ function updateBarKeranjang(cart) {
     `;
 }
 
-// Perbarui status & tombol di semua kartu tanpa mereset input catatan
 function perbaruiTampilanMenu() {
     const cart = ambilCart();
 
@@ -115,7 +110,6 @@ function perbaruiTampilanMenu() {
     updateBarKeranjang(cart);
 }
 
-// Kartu menu
 function buatKartuMenu(food, cart) {
     const label = labelKalori(food.nutrisi.kalori, food.kategori);
     const bahan = cariBahan(food.id);
@@ -168,7 +162,6 @@ function buatKartuMenu(food, cart) {
     `;
 }
 
-// Render daftar menu
 function tampilkanMenu() {
     const kataKunci = searchInput.value.toLowerCase().trim();
     const cart = ambilCart();
@@ -191,7 +184,6 @@ function tampilkanMenu() {
     updateBarKeranjang(cart);
 }
 
-// Pencarian & filter kategori
 searchInput.addEventListener("input", tampilkanMenu);
 
 filterButtons.forEach((button) => {
@@ -207,7 +199,6 @@ filterButtons.forEach((button) => {
     });
 });
 
-// Sinkron otomatis jika ada restok/checkout di tab lain
 window.addEventListener("storage", (e) => {
     if (e.key === "spicesip-restok-bahan" || e.key === "spicesip-riwayat" || e.key === "spicesip-cart") {
         perbaruiTampilanMenu();
